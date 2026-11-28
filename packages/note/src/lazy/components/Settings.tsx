@@ -349,7 +349,7 @@ function DefinitionSettings() {
               value: "on-key",
               label: "По клавише Z",
               description:
-                "Сначала только SelectionText и MainDefinition. Остальное — по нажатию Z.",
+                "Сначала только SelectionText, MainDefinition и дополнительные определения. Остальное — по нажатию Z.",
             },
           ]}
         />

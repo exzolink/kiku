@@ -33,6 +33,8 @@ Kiku RU совместим с [Lapis](https://github.com/donkuri/lapis), поэ�
 | RelatedExpression     |                                                                                                                     |
 | SelectionText         | `{popup-selection-text}`                                                                                            |
 | MainDefinition        | Например, `{single-glossary-jmdict/jitendex}`. Нажмите стрелку рядом с полем и выберите словарь с похожим форматом. |
+| AdditionalDefinition  | Дополнительное определение, например `{single-glossary-…}`. Показывается под основным определением.                |
+| AdditionalDefinitionAlt | Вторая часть дополнительного определения. Вместе с AdditionalDefinition — одна карточка, при обоих значениях между ними линия. |
 | RuDefinition          | Русский словарь, например `{single-glossary-…}`. Показывается слева от основного определения.                       |
 | EngDefinition         | Английский словарь, например `{single-glossary-…}`. Показывается справа от основного определения.                   |
 | DefinitionPicture     | Картинка или набор картинок/SVG, поясняющих значение. Можно вставить изображения из аддона [Kanji Colorizer](https://ankiweb.net/shared/info/1964372878). |

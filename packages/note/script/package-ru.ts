@@ -267,6 +267,8 @@ function localizeSampleNotes(database: DatabaseSync, modelId: string, model: Mod
       `<ol><li data-dictionary="Яркси">${translation.definition}</li></ol>`,
     );
     setField(fields, fieldIndex, "SelectionText", "");
+    setField(fields, fieldIndex, "AdditionalDefinition", "");
+    setField(fields, fieldIndex, "AdditionalDefinitionAlt", "");
     setField(fields, fieldIndex, "RuDefinition", "");
     setField(fields, fieldIndex, "EngDefinition", "");
     setField(fields, fieldIndex, "Glossary", "");
@@ -310,7 +312,9 @@ async function updateCollection(collectionPath: string) {
 
     const removedAt = removeModelFields(model, removedUpstreamFields);
     const insertedAt = [
-      insertModelField(model, "RuDefinition", "MainDefinition"),
+      insertModelField(model, "AdditionalDefinition", "MainDefinition"),
+      insertModelField(model, "AdditionalDefinitionAlt", "AdditionalDefinition"),
+      insertModelField(model, "RuDefinition", "AdditionalDefinitionAlt"),
       insertModelField(model, "EngDefinition", "RuDefinition"),
       insertModelField(model, "Conjugation", "FreqSort"),
       insertModelField(model, "PartOfSpeech", "Conjugation"),

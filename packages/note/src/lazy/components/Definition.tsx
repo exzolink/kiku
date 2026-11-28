@@ -41,6 +41,25 @@ export function Definition() {
       : "";
   });
 
+  const $additional = createMemo(() => {
+    return !isHtmlEffectivelyEmpty($ankiFields.AdditionalDefinition)
+      ? removeBrInsideStyleTag($ankiFields.AdditionalDefinition)
+      : "";
+  });
+
+  const $additionalAlt = createMemo(() => {
+    return !isHtmlEffectivelyEmpty($ankiFields.AdditionalDefinitionAlt)
+      ? removeBrInsideStyleTag($ankiFields.AdditionalDefinitionAlt)
+      : "";
+  });
+
+  /** Одна карточка: любое из полей или оба через разделитель. */
+  const $additionalCard = createMemo(() => {
+    const parts = [$additional(), $additionalAlt()].filter(Boolean);
+    if (parts.length === 0) return "";
+    return parts.join('<div class="divider my-4"></div>');
+  });
+
   const $ru = createMemo(() => {
     return !isHtmlEffectivelyEmpty($ankiFields.RuDefinition)
       ? removeBrInsideStyleTag($ankiFields.RuDefinition)
@@ -179,7 +198,7 @@ export function Definition() {
   });
 
   return (
-    <Show when={$primaryPages().length > 0 || $hasExtras()}>
+    <Show when={$primaryPages().length > 0 || Boolean($additionalCard()) || $hasExtras()}>
       <div
         classList={{
           // Full-bleed only in the side-by-side layout; stacked adaptive keeps layout width.
@@ -215,6 +234,10 @@ export function Definition() {
                 />
               )}
             </For>
+
+            <Show when={$additionalCard()}>
+              {(html) => <DefinitionCard name="AdditionalDefinition" html={html()} compact />}
+            </Show>
 
             <Show when={$showExtras()}>
               <For each={$extraCenterPages()}>

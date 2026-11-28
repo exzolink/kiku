@@ -9,6 +9,10 @@ export type AnkiFields = {
   RelatedExpression: string;
   SelectionText: string;
   MainDefinition: string;
+  /** Дополнительное определение; показывается под MainDefinition. */
+  AdditionalDefinition: string;
+  /** Вторая часть дополнительного определения; в одной карточке с AdditionalDefinition. */
+  AdditionalDefinitionAlt: string;
   RuDefinition: string;
   EngDefinition: string;
   DefinitionPicture: string;
@@ -107,6 +111,8 @@ export const ankiFieldsSkeleton: AnkiFields = {
   RelatedExpression: "",
   SelectionText: "",
   MainDefinition: "",
+  AdditionalDefinition: "",
+  AdditionalDefinitionAlt: "",
   RuDefinition: "",
   EngDefinition: "",
   DefinitionPicture: "",

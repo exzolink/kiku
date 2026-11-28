@@ -21,6 +21,8 @@ export const defaultAnkiFields: Record<string, AnkiFieldDefaults> = {
   RelatedExpression: field(18, true),
   SelectionText: field(18),
   MainDefinition: field(18),
+  AdditionalDefinition: field(18),
+  AdditionalDefinitionAlt: field(18),
   RuDefinition: field(18),
   EngDefinition: field(18),
   DefinitionPicture: field(10),

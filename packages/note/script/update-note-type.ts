@@ -59,7 +59,9 @@ class Script {
     });
     const existing = fieldsResult.result as string[];
     const required = [
-      { name: "RuDefinition", after: "MainDefinition" },
+      { name: "AdditionalDefinition", after: "MainDefinition" },
+      { name: "AdditionalDefinitionAlt", after: "AdditionalDefinition" },
+      { name: "RuDefinition", after: "AdditionalDefinitionAlt" },
       { name: "EngDefinition", after: "RuDefinition" },
       { name: "Conjugation", after: "FreqSort" },
       { name: "PartOfSpeech", after: "Conjugation" },

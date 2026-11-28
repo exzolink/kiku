@@ -13,3 +13,7 @@ outline: deep
 :::info v2.0.0
 Добавлены поля `RelatedExpression` и `SentenceTranslation`.
 :::
+
+:::info AdditionalDefinition
+Добавлены поля `AdditionalDefinition` и `AdditionalDefinitionAlt` сразу под `MainDefinition`. Они показываются одной карточкой под основным определением; если заполнены оба, между ними линия.
+:::
